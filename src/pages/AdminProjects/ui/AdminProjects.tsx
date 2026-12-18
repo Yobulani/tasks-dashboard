@@ -8,7 +8,7 @@ import {
 	TableRow
 } from '@/components/ui/table'
 import { useGetProjectsQuery } from '@/entities/project'
-import { useGetUsersQuery } from '@/entities/user'
+import { formatUserName, useGetUsersQuery } from '@/entities/user'
 import { getById, useMap } from '@/shared/lib'
 import { LucideSquarePen, LucideTrash } from 'lucide-react'
 import { DeleteProjectButton } from './DeleteProjectButton'
@@ -60,7 +60,7 @@ const AdminProjects = () => {
 									{project.description}
 								</TableCell>
 								<TableCell>
-									{getById(usersMap, project.ownerId)?.name ?? ''}
+									{formatUserName(getById(usersMap, project.ownerId))}
 								</TableCell>
 								<TableCell>{project.taskCount}</TableCell>
 								<TableCell>

@@ -77,8 +77,11 @@ describe('TaskForm', () => {
 				description: '',
 				status: 'todo',
 				priority: 'medium',
-				projectId: '1',
-				assigneeId: null
+				project: {
+					name: '1',
+					id: '1'
+				},
+				assignee: null
 			})
 			expect(mockOnSuccess).toHaveBeenCalled()
 		})
@@ -91,8 +94,11 @@ describe('TaskForm', () => {
 			description: 'Описание',
 			status: 'todo' as const,
 			priority: 'medium' as const,
-			projectId: '1',
-			assigneeId: null
+			project: {
+				name: '1',
+				id: '1'
+			},
+			assignee: null
 		}
 
 		renderWithProviders(

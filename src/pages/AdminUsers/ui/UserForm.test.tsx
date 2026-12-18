@@ -55,7 +55,8 @@ describe('UserForm', () => {
 
 		const mockUser = {
 			id: '123',
-			name: 'Иван Иванов',
+			firstName: 'Иван',
+			lastName: 'Иванов',
 			email: 'ivan@ivan.com',
 			role: 'user' as const
 		}

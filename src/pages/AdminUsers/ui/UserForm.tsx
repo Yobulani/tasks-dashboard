@@ -33,12 +33,14 @@ export const UserForm = ({ initialValue, onSuccess }: UserFormProps) => {
 		resolver: zodResolver(UserFormSchema),
 		defaultValues: initialValue
 			? {
-					name: initialValue.name,
+					firstName: initialValue.firstName,
+					lastName: initialValue.lastName,
 					email: initialValue.email,
 					role: initialValue.role
 				}
 			: {
-					name: '',
+					firstName: '',
+					lastName: '',
 					email: '',
 					role: 'user'
 				}
@@ -66,15 +68,27 @@ export const UserForm = ({ initialValue, onSuccess }: UserFormProps) => {
 			className='space-y-4'
 			onSubmit={handleSubmit(onSubmit)}
 		>
-			<FormField
-				label='Имя'
-				error={errors.name?.message}
-			>
-				<Input
-					{...register('name')}
-					placeholder='Иван Иванов'
-				/>
-			</FormField>
+			<div className='grid grid-cols-2 gap-4'>
+				<FormField
+					label='Имя'
+					error={errors.firstName?.message}
+				>
+					<Input
+						{...register('firstName')}
+						placeholder='Иван Иванов'
+					/>
+				</FormField>
+
+				<FormField
+					label='Фамилия'
+					error={errors.lastName?.message}
+				>
+					<Input
+						{...register('lastName')}
+						placeholder='Иван Иванов'
+					/>
+				</FormField>
+			</div>
 
 			<FormField
 				label='E-mail'

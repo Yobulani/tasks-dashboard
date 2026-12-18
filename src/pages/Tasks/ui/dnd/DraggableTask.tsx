@@ -4,17 +4,10 @@ import type { ReactNode } from 'react'
 
 interface DraggableTaskProps {
 	task: Task
-	assigneeName?: string
-	projectName?: string
 	actions?: ReactNode
 }
 
-export const DraggableTask = ({
-	task,
-	assigneeName,
-	projectName,
-	actions
-}: DraggableTaskProps) => {
+export const DraggableTask = ({ task, actions }: DraggableTaskProps) => {
 	const { listeners, setNodeRef, attributes, isDragging } = useDraggable({
 		id: task.id
 	})
@@ -34,8 +27,6 @@ export const DraggableTask = ({
 			<div className='flex-1'>
 				<TaskCard
 					task={task}
-					assigneeName={assigneeName}
-					projectName={projectName}
 					actions={actions}
 					hideStatus
 				></TaskCard>

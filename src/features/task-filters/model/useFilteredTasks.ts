@@ -24,8 +24,8 @@ export const useFilteredTasks = (
 				.includes(search.toLowerCase())
 			const matchesStatus = !status || task.status === status
 			const matchesPriority = !priority || task.priority === priority
-			const isAssigned = !assigneeId || task.assigneeId === assigneeId
-			const matchesProject = !projectId || task.projectId === projectId
+			const isAssigned = !assigneeId || task.assignee?.id === assigneeId
+			const matchesProject = !projectId || task.project.id === projectId
 
 			return (
 				matchesPriority &&

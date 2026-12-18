@@ -22,7 +22,7 @@ const Dashboard = () => {
 		<div className='p-8 space-y-8'>
 			<div>
 				<h1 className='text-2xl font-bold text-foreground'>
-					Привет, {currentUser?.name}!
+					Привет, {currentUser?.firstName}!
 				</h1>
 				<p className='text-muted-foreground'>
 					Вот сводка по твоим текущим задачам

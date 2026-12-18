@@ -1,4 +1,4 @@
-import { useGetUsersQuery } from '@/entities/user'
+import { formatUserName, useGetUsersQuery } from '@/entities/user'
 import { useAppDispatch } from '@/shared/lib'
 import { login } from '../model/authSlice'
 import { useNavigate } from 'react-router-dom'
@@ -49,18 +49,20 @@ export const LoginForm = () => {
 							key={user.id}
 							onSelect={user => handleLogin(user)}
 							value={user.id}
-							keywords={[user.name, user.email]}
+							keywords={[user.firstName, user.lastName, user.email]}
 							className='cursor-pointer'
 						>
 							<div className='flex items-center gap-3 w-full'>
 								<Avatar className='w-10 h-10'>
 									<AvatarImage src={user.avatarUrl} />
 									<AvatarFallback>
-										<span className='text-3xl'>{user.name.charAt(0)}</span>
+										<span className='text-3xl'>{`${user.firstName.charAt(0)}${user.lastName.charAt(0)}`}</span>
 									</AvatarFallback>
 								</Avatar>
 								<div className='flex flex-col'>
-									<span className='text-sm font-medium'>{user.name}</span>
+									<span className='text-sm font-medium'>
+										{formatUserName(user)}
+									</span>
 									<span className='text-xs text-muted-foreground'>
 										{user.email}
 									</span>

@@ -4,23 +4,16 @@ import { memo, type ReactNode } from 'react'
 import { TaskStatusBadge } from './TaskStatusBadge'
 import { TaskCardPriorityBadge } from './TaskCardPriorityBadge'
 import { formatDate } from '@/shared/lib'
+import { formatUserName } from '@/entities/user'
 
 interface TaskCardProps {
 	task: Task
-	assigneeName?: string
-	projectName?: string
 	actions?: ReactNode
 	hideStatus?: boolean
 }
 
 export const TaskCard = memo(
-	({
-		task,
-		assigneeName,
-		projectName,
-		actions: Actions,
-		hideStatus
-	}: TaskCardProps) => {
+	({ task, actions: Actions, hideStatus }: TaskCardProps) => {
 		return (
 			<div className='relative bg-card p-4 rounded-lg border border-border shadow-sm hover:border-primary/50 transition-colors'>
 				<div>
@@ -50,12 +43,12 @@ export const TaskCard = memo(
 					<div className='flex flex-col items-start gap-3 text-xs text-muted-foreground mb-4'>
 						<div className='flex items-center gap-1'>
 							<UserIcon className='w-3 h-3' />
-							{assigneeName ?? 'Исполнитель не назначен'}
+							{formatUserName(task?.assignee) ?? 'Исполнитель не назначен'}
 						</div>
 
 						<div className='flex items-center gap-1'>
 							<FolderIcon className='w-3 h-3' />
-							{projectName ?? 'Проект не назначен'}
+							{task.project?.name ?? 'Проект не назначен'}
 						</div>
 					</div>
 

@@ -22,8 +22,11 @@ const mockTask = {
 	description: 'Описание',
 	status: 'todo' as const,
 	priority: 'medium' as const,
-	projectId: '1',
-	assigneeId: null,
+	project: {
+		id: '1',
+		name: '111'
+	},
+	assignee: null,
 	createdAt: '2020-12-12'
 }
 

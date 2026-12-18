@@ -8,6 +8,7 @@ import {
 	ComboboxList
 } from '@/components/ui/combobox'
 import { useMemo } from 'react'
+import { formatUserName } from '../lib/formatUserName'
 
 interface UserSelectProps {
 	value: string | null
@@ -20,7 +21,10 @@ export const UserSelect = ({ value, onChange }: UserSelectProps) => {
 	const items = useMemo(
 		() => [
 			{ label: 'Исполнитель не назначен', value: '' },
-			...(users?.map(user => ({ label: user.name, value: user.id })) ?? [])
+			...(users?.map(user => ({
+				label: `${formatUserName(user)}`,
+				value: user.id
+			})) ?? [])
 		],
 		[users]
 	)

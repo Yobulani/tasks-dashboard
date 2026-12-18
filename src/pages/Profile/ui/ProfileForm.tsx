@@ -1,4 +1,8 @@
-import { useUpdateUserMutation, type User } from '@/entities/user'
+import {
+	formatUserName,
+	useUpdateUserMutation,
+	type User
+} from '@/entities/user'
 import { useForm } from 'react-hook-form'
 import { profileSchema, type ProfileFormValues } from '../model/schema'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -36,7 +40,8 @@ export const ProfileForm = ({ onFinish, currentUser }: ProfileFormProps) => {
 	} = useForm<ProfileFormValues>({
 		resolver: zodResolver(profileSchema),
 		defaultValues: {
-			name: currentUser.name,
+			firstName: currentUser.firstName,
+			lastName: currentUser.lastName,
 			email: currentUser.email,
 			avatarUrl: currentUser.avatarUrl
 		}
@@ -96,7 +101,7 @@ export const ProfileForm = ({ onFinish, currentUser }: ProfileFormProps) => {
 					<Avatar className='w-full h-full'>
 						<AvatarImage src={preview || ''} />
 						<AvatarFallback className='text-2xl'>
-							{currentUser.name[0]}
+							{formatUserName(currentUser, true)}
 						</AvatarFallback>
 					</Avatar>
 					<div className='absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity'>
@@ -119,26 +124,36 @@ export const ProfileForm = ({ onFinish, currentUser }: ProfileFormProps) => {
 				onSubmit={handleSubmit(onSubmit)}
 				className='p-6 space-y-4'
 			>
-				<div>
+				<div className='grid grid-cols-2 gap-4'>
 					<FormField
 						label='Имя'
-						error={errors.name?.message}
+						error={errors.firstName?.message}
 					>
 						<Input
-							{...register('name')}
+							{...register('firstName')}
 							placeholder='Иван Иванов'
 						/>
 					</FormField>
 					<FormField
-						label='E-mail'
-						error={errors.email?.message}
+						label='Фамилия'
+						error={errors.lastName?.message}
 					>
 						<Input
-							{...register('email')}
-							placeholder='example@example.com'
+							{...register('lastName')}
+							placeholder='Иван Иванов'
 						/>
 					</FormField>
 				</div>
+
+				<FormField
+					label='E-mail'
+					error={errors.email?.message}
+				>
+					<Input
+						{...register('email')}
+						placeholder='example@example.com'
+					/>
+				</FormField>
 
 				<div className='flex justify-end gap-3 pt-4 border-t border-border mt-6'>
 					<Button

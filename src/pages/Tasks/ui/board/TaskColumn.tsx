@@ -1,25 +1,14 @@
-import type { Project } from '@/entities/project'
 import type { Task } from '@/entities/task'
-import type { User } from '@/entities/user'
-import { getById } from '@/shared/lib'
 import { useDroppable } from '@dnd-kit/core'
 import { TaskBoardItem } from './TaskBoardItem'
 
 interface TaskColumnProps {
 	id: string
-	projectsMap: Map<string, Project>
-	usersMap: Map<string, User>
 	tasks: Task[]
 	title: string
 }
 
-export const TaskColumn = ({
-	projectsMap,
-	usersMap,
-	title,
-	tasks,
-	id
-}: TaskColumnProps) => {
+export const TaskColumn = ({ title, tasks, id }: TaskColumnProps) => {
 	const { setNodeRef, isOver } = useDroppable({ id })
 
 	return (
@@ -38,8 +27,6 @@ export const TaskColumn = ({
 					<TaskBoardItem
 						key={task.id}
 						task={task}
-						projectName={getById(projectsMap, task.projectId)?.name}
-						assigneeName={getById(usersMap, task.assigneeId)?.name}
 					></TaskBoardItem>
 				))}
 			</div>

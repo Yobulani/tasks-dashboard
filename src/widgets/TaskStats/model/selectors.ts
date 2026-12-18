@@ -10,7 +10,7 @@ export const selectTasksByStatus = createSelector(
 		},
 		{
 			name: 'In Progress',
-			value: tasks.filter(task => task.status === 'in-progress').length
+			value: tasks.filter(task => task.status === 'in_progress').length
 		},
 		{
 			name: 'Done',

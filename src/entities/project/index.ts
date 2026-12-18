@@ -4,6 +4,7 @@ export { ProjectCard } from './ui/ProjectCard'
 export { ProjectSelect } from './ui/ProjectSelect'
 
 export {
+	useGetProjectQuery,
 	useGetProjectsQuery,
 	useCreateProjectMutation,
 	useUpdateProjectMutation,

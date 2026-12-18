@@ -7,7 +7,7 @@ import {
 	TableCell,
 	Table
 } from '@/components/ui/table'
-import { type User } from '@/entities/user'
+import { formatUserName, type User } from '@/entities/user'
 import { useSortableData } from '@/shared/lib'
 import { ArrowDown, ArrowUp, LucideSquarePen, LucideTrash } from 'lucide-react'
 import { DeleteUserButton } from './DeleteUserButton'
@@ -18,7 +18,7 @@ interface UserTableProps {
 }
 
 const columns = [
-	{ key: 'name', label: 'Имя' },
+	{ key: 'lastName', label: 'Имя' },
 	{ key: 'email', label: 'Email' },
 	{ key: 'role', label: 'Роль' }
 ] as const
@@ -60,7 +60,7 @@ export const UserTable = ({ users }: UserTableProps) => {
 			<TableBody>
 				{sortedItems.map(user => (
 					<TableRow key={user.id}>
-						<TableCell>{user.name}</TableCell>
+						<TableCell>{formatUserName(user)}</TableCell>
 						<TableCell>{user.email}</TableCell>
 						<TableCell>{user.role}</TableCell>
 						<TableCell>

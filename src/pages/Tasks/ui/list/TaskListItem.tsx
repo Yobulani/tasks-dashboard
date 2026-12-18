@@ -10,44 +10,38 @@ type ModalType = 'edit' | 'delete' | null
 
 interface TaskListItemProps {
 	task: Task
-	assigneeName?: string
-	projectName?: string
 }
 
-export const TaskListItem = memo(
-	({ task, assigneeName, projectName }: TaskListItemProps) => {
-		const [openedModal, setOpenedModal] = useState<ModalType>(null)
+export const TaskListItem = memo(({ task }: TaskListItemProps) => {
+	const [openedModal, setOpenedModal] = useState<ModalType>(null)
 
-		return (
-			<>
-				<TaskCard
-					task={task}
-					assigneeName={assigneeName}
-					projectName={projectName}
-					actions={
-						<Actions>
-							<TaskFormMenuItem
-								onSelect={() => setOpenedModal('edit')}
-							></TaskFormMenuItem>
-							<DeleteTaskMenuItem
-								onSelect={() => setOpenedModal('delete')}
-							></DeleteTaskMenuItem>
-						</Actions>
-					}
-				></TaskCard>
+	return (
+		<>
+			<TaskCard
+				task={task}
+				actions={
+					<Actions>
+						<TaskFormMenuItem
+							onSelect={() => setOpenedModal('edit')}
+						></TaskFormMenuItem>
+						<DeleteTaskMenuItem
+							onSelect={() => setOpenedModal('delete')}
+						></DeleteTaskMenuItem>
+					</Actions>
+				}
+			></TaskCard>
 
-				<TaskFormDialog
-					initialValue={task}
-					open={openedModal === 'edit'}
-					onOpenChange={open => setOpenedModal(open ? 'edit' : null)}
-				></TaskFormDialog>
+			<TaskFormDialog
+				initialValue={task}
+				open={openedModal === 'edit'}
+				onOpenChange={open => setOpenedModal(open ? 'edit' : null)}
+			></TaskFormDialog>
 
-				<DeleteTaskDialog
-					task={task}
-					open={openedModal === 'delete'}
-					onOpenChange={open => setOpenedModal(open ? 'delete' : null)}
-				></DeleteTaskDialog>
-			</>
-		)
-	}
-)
+			<DeleteTaskDialog
+				task={task}
+				open={openedModal === 'delete'}
+				onOpenChange={open => setOpenedModal(open ? 'delete' : null)}
+			></DeleteTaskDialog>
+		</>
+	)
+})

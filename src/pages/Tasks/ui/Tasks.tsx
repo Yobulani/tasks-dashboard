@@ -1,13 +1,11 @@
-import { useGetProjectsQuery } from '@/entities/project'
+import { useGetProjectQuery } from '@/entities/project'
 import { TaskCardSkeletonList, useGetTasksQuery } from '@/entities/task'
-import { useGetUsersQuery } from '@/entities/user'
 import {
 	TaskFilters,
 	useFilteredTasks,
 	type TaskFiltersState
 } from '@/features/task-filters'
 import { TaskFormDialog } from './dialogs/TaskFormDialog'
-import { getById, useMap } from '@/shared/lib'
 import { TaskBoard } from './board/TaskBoard'
 import { TaskBoardSkeleton } from './board/TaskBoardSkeleton'
 import { useDeferredValue, useState } from 'react'
@@ -19,12 +17,10 @@ const Tasks = () => {
 	const [searchParams] = useSearchParams()
 	const projectId = searchParams.get('projectId')
 
-	const { data: users } = useGetUsersQuery()
-	const { data: projects } = useGetProjectsQuery()
 	const { isLoading, isError, data: tasks } = useGetTasksQuery()
-
-	const usersMap = useMap(users, 'id')
-	const projectsMap = useMap(projects, 'id')
+	const { data: project } = useGetProjectQuery(projectId!, {
+		skip: !projectId
+	})
 
 	const [displayMode, setDisplayMode] = useState<DisplayMode>('dashboard')
 	const [filters, setFilters] = useState<TaskFiltersState>({
@@ -40,17 +36,9 @@ const Tasks = () => {
 
 	const content =
 		displayMode === 'list' ? (
-			<TaskList
-				usersMap={usersMap}
-				projectsMap={projectsMap}
-				tasks={filteredTasks}
-			></TaskList>
+			<TaskList tasks={filteredTasks}></TaskList>
 		) : (
-			<TaskBoard
-				tasks={filteredTasks}
-				usersMap={usersMap}
-				projectsMap={projectsMap}
-			></TaskBoard>
+			<TaskBoard tasks={filteredTasks}></TaskBoard>
 		)
 	const skeleton =
 		displayMode === 'list' ? (
@@ -59,8 +47,6 @@ const Tasks = () => {
 			<TaskBoardSkeleton></TaskBoardSkeleton>
 		)
 
-	const projectName = getById(projectsMap, projectId)?.name
-
 	if (isError) {
 		return <div className='p-8 text-red-500'>Oops...</div>
 	}
@@ -68,9 +54,9 @@ const Tasks = () => {
 	return (
 		<div className='p-8'>
 			<div className='flex flex-col gap-4 mb-6'>
-				{projectName && (
+				{project && (
 					<h2 className='text-muted-foreground'>
-						Задачи для проекта: {projectName}
+						Задачи для проекта: {project.name}
 					</h2>
 				)}
 

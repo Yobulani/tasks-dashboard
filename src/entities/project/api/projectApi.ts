@@ -11,6 +11,10 @@ export const projectApi = baseApi.injectEndpoints({
 			query: () => '/projects',
 			providesTags: ['Project']
 		}),
+		getProject: build.query<Project, string>({
+			query: id => `/projects/${id}`,
+			providesTags: ['Project']
+		}),
 		createProject: build.mutation<Project, CreateProjectDto>({
 			query: body => ({
 				url: '/projects',
@@ -38,6 +42,7 @@ export const projectApi = baseApi.injectEndpoints({
 })
 
 export const {
+	useGetProjectQuery,
 	useGetProjectsQuery,
 	useCreateProjectMutation,
 	useUpdateProjectMutation,

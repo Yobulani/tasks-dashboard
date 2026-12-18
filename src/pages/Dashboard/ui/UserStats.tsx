@@ -6,7 +6,7 @@ interface UserStatsProps {
 }
 export const UserStats = ({ tasks }: UserStatsProps) => {
 	const todo = tasks.filter(task => task.status === 'todo')
-	const inProgress = tasks.filter(task => task.status === 'in-progress')
+	const inProgress = tasks.filter(task => task.status === 'in_progress')
 	const done = tasks.filter(task => task.status === 'done')
 
 	return (

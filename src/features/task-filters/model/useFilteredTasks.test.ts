@@ -17,18 +17,32 @@ const tasks: Task[] = [
 		description: 'Login fails on Safari',
 		status: 'todo',
 		priority: 'high',
-		assigneeId: 'user-1',
-		projectId: 'project-1',
+		assignee: {
+			firstName: 'user-1',
+			lastName: 'user-1',
+			id: '1'
+		},
+		project: {
+			name: 'project-1',
+			id: '1'
+		},
 		createdAt: '2026-01-12T10:00:00.000Z'
 	},
 	{
 		id: 'task-2',
 		title: 'Design landing page',
 		description: 'New marketing layout',
-		status: 'in-progress',
+		status: 'in_progress',
 		priority: 'medium',
-		assigneeId: 'user-2',
-		projectId: 'project-2',
+		assignee: {
+			firstName: 'user-2',
+			lastName: 'user-2',
+			id: '2'
+		},
+		project: {
+			name: 'project-2',
+			id: '2'
+		},
 		createdAt: '2026-01-13T10:00:00.000Z'
 	},
 	{
@@ -37,8 +51,15 @@ const tasks: Task[] = [
 		description: 'Document public endpoints',
 		status: 'done',
 		priority: 'low',
-		assigneeId: 'user-1',
-		projectId: 'project-1',
+		assignee: {
+			firstName: 'user-3',
+			lastName: 'user-3',
+			id: '3'
+		},
+		project: {
+			name: 'project-3',
+			id: '3'
+		},
 		createdAt: '2026-01-14T10:00:00.000Z'
 	}
 ]
@@ -70,7 +91,8 @@ describe('useFilteredTasks', () => {
 
 	test('фильтр по assigneeId возвращает задачи только выбранного исполнителя', () => {
 		const { result, rerender } = renderHook<Task[], TaskFiltersState>(
-			({ assigneeId }) => useFilteredTasks(tasks, { ...emptyFilters, assigneeId }),
+			({ assigneeId }) =>
+				useFilteredTasks(tasks, { ...emptyFilters, assigneeId }),
 			{ initialProps: { ...emptyFilters, assigneeId: 'user-1' } }
 		)
 
@@ -91,7 +113,7 @@ describe('useFilteredTasks', () => {
 
 		expect(result.current.map(task => task.id)).toEqual(['task-1'])
 
-		rerender({ ...emptyFilters, status: 'in-progress' })
+		rerender({ ...emptyFilters, status: 'in_progress' })
 		expect(result.current.map(task => task.id)).toEqual(['task-2'])
 
 		rerender({ ...emptyFilters, status: 'done' })
@@ -120,7 +142,9 @@ describe('useFilteredTasks', () => {
 	})
 
 	test('возвращает пустой массив, пока задачи не загружены', () => {
-		const { result } = renderHook(() => useFilteredTasks(undefined, emptyFilters))
+		const { result } = renderHook(() =>
+			useFilteredTasks(undefined, emptyFilters)
+		)
 
 		expect(result.current).toEqual([])
 	})

@@ -17,7 +17,8 @@ vi.mock('@/entities/user', async importOriginal => {
 const mockTrigger = <span data-testid='trigger'></span>
 const mockUser = {
 	id: '123',
-	name: 'Иван Иванов',
+	firstName: 'Иван',
+	lastName: 'Иванов',
 	email: 'ivan@ivan.com',
 	role: 'user' as const
 }

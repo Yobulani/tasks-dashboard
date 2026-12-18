@@ -1,4 +1,4 @@
-import type { User, UserRole } from '@/entities/user'
+import { formatUserName, type User, type UserRole } from '@/entities/user'
 import { useMemo } from 'react'
 
 interface Filters {
@@ -15,7 +15,7 @@ export const useFilteredUsers = (
 			users?.filter(user => {
 				const formattedSearch = search.toLowerCase()
 				const matchesSearch =
-					user.name.toLowerCase().includes(formattedSearch) ||
+					formatUserName(user).toLowerCase().includes(formattedSearch) ||
 					user.email.toLowerCase().includes(formattedSearch)
 
 				const matchesRoleFilter = !role || user.role === role

@@ -2,7 +2,8 @@ import type { UserRole } from './options'
 
 export interface User {
 	id: string
-	name: string
+	firstName: string
+	lastName: string
 	email: string
 	role: UserRole
 	avatarUrl?: string

@@ -1,4 +1,3 @@
-import type { Project } from '@/entities/project'
 import {
 	TaskCard,
 	useMoveTaskMutation,
@@ -6,8 +5,6 @@ import {
 	type Task,
 	type TaskStatus
 } from '@/entities/task'
-import type { User } from '@/entities/user'
-import { getById } from '@/shared/lib'
 import {
 	DndContext,
 	DragOverlay,
@@ -18,12 +15,10 @@ import { useState } from 'react'
 import { TaskColumn } from './TaskColumn'
 
 interface TaskBoardProps {
-	usersMap: Map<string, User>
-	projectsMap: Map<string, Project>
 	tasks?: Task[]
 }
 
-export const TaskBoard = ({ usersMap, projectsMap, tasks }: TaskBoardProps) => {
+export const TaskBoard = ({ tasks }: TaskBoardProps) => {
 	const [moveTask] = useMoveTaskMutation()
 	const [activeTask, setActiveTask] = useState<Task | null>(null)
 
@@ -65,8 +60,6 @@ export const TaskBoard = ({ usersMap, projectsMap, tasks }: TaskBoardProps) => {
 							key={status.value}
 							title={status.label}
 							tasks={tasks.filter(task => task.status === status.value)}
-							projectsMap={projectsMap}
-							usersMap={usersMap}
 							id={status.value}
 						></TaskColumn>
 					)
@@ -78,8 +71,6 @@ export const TaskBoard = ({ usersMap, projectsMap, tasks }: TaskBoardProps) => {
 					<div>
 						<TaskCard
 							task={activeTask}
-							assigneeName={getById(usersMap, activeTask.assigneeId)?.name}
-							projectName={getById(projectsMap, activeTask.projectId)?.name}
 							hideStatus
 						></TaskCard>
 					</div>

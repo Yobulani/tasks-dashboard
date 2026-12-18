@@ -15,7 +15,7 @@ const STATUS_CONFIG: Record<
 			'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300 border-transparent',
 		dot: 'bg-gray-500'
 	},
-	'in-progress': {
+	in_progress: {
 		label: 'In Progress',
 		classes:
 			'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 border-transparent',

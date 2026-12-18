@@ -24,7 +24,7 @@ export const AdminStats = () => {
 			></StatCard>
 			<StatCard
 				label='Задачи в работе'
-				value={tasks?.filter(task => task.status === 'in-progress').length ?? 0}
+				value={tasks?.filter(task => task.status === 'in_progress').length ?? 0}
 			></StatCard>
 		</div>
 	)

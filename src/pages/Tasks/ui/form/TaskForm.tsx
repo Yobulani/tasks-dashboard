@@ -40,8 +40,8 @@ export const TaskForm = ({ initialValue, onSuccess }: TaskFormProps) => {
 					description: initialValue.description,
 					priority: initialValue.priority,
 					status: initialValue.status,
-					projectId: initialValue.projectId,
-					assigneeId: initialValue.assigneeId
+					projectId: initialValue.project.id,
+					assigneeId: initialValue.assignee?.id
 				}
 			: {
 					title: '',
@@ -56,10 +56,7 @@ export const TaskForm = ({ initialValue, onSuccess }: TaskFormProps) => {
 	const onSubmit = async (taskData: TaskFormValues) => {
 		try {
 			if (initialValue) {
-				await updateTask({
-					id: initialValue.id,
-					...taskData
-				}).unwrap()
+				await updateTask(taskData).unwrap()
 			} else {
 				await createTask(taskData).unwrap()
 			}

@@ -49,7 +49,7 @@ export const taskApi = baseApi.injectEndpoints({
 		updateTask: build.mutation<Task, UpdateTaskDto>({
 			query: ({ id, ...body }) => ({
 				url: `/tasks/${id}`,
-				method: 'PUT',
+				method: 'PATCH',
 				body
 			}),
 			invalidatesTags: ['Task'],
