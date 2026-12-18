@@ -1,6 +1,6 @@
-import type { UserRef } from '@/entities/user/model/@x/task'
+import type { UserRef } from '@/entities/user/@x/task'
 import type { TaskPriority, TaskStatus } from './options'
-import type { ProjectRef } from '@/entities/project/model/@x/task'
+import type { ProjectRef } from '@/entities/project/@x/task'
 
 export interface Task {
 	id: string

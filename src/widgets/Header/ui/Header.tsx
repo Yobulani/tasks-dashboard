@@ -1,8 +1,9 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { formatUserName, selectCurrentUser } from '@/entities/user'
+import { selectCurrentUser } from '@/entities/user'
 import { LogoutButton } from '@/features/auth'
 import { SwitchThemeButton } from '@/features/theme'
 import { useAppSelector, useDocumentTitle, useRouteTitle } from '@/shared/lib'
+import { formatName } from '@/shared/lib/formatName'
 
 const Header = () => {
 	const user = useAppSelector(selectCurrentUser)
@@ -20,11 +21,11 @@ const Header = () => {
 						<Avatar className='w-5 h-5'>
 							{user?.avatarUrl && <AvatarImage src={user.avatarUrl} />}
 							<AvatarFallback className='text-2xl'>
-								{formatUserName(user, true)}
+								{formatName(user, true)}
 							</AvatarFallback>
 						</Avatar>
 						<span className='text-sm text-gray-600 truncate max-w-25 sm:max-w-40'>
-							{formatUserName(user)}
+							{formatName(user)}
 						</span>
 					</div>
 					<LogoutButton></LogoutButton>

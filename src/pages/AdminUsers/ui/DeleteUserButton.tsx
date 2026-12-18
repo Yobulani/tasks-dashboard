@@ -10,11 +10,8 @@ import {
 	AlertDialogTrigger
 } from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
-import {
-	formatUserName,
-	useRemoveUserMutation,
-	type User
-} from '@/entities/user'
+import { useRemoveUserMutation, type User } from '@/entities/user'
+import { formatName } from '@/shared/lib/formatName'
 import { useState, type ReactElement } from 'react'
 
 interface DeleteUserButtonProps {
@@ -56,7 +53,7 @@ export const DeleteUserButton = ({ trigger, user }: DeleteUserButtonProps) => {
 					<AlertDialogTitle>Удалить пользователя?</AlertDialogTitle>
 				</AlertDialogHeader>
 				<AlertDialogDescription>
-					Пользователь {formatUserName(user)} будет навсегда удален. Продолжить?
+					Пользователь {formatName(user)} будет навсегда удален. Продолжить?
 				</AlertDialogDescription>
 				<AlertDialogFooter>
 					<AlertDialogCancel>Отмена</AlertDialogCancel>

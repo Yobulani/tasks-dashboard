@@ -1,7 +1,8 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { formatUserName, type User } from '@/entities/user'
+import { type User } from '@/entities/user'
+import { formatName } from '@/shared/lib/formatName'
 import { Pencil } from 'lucide-react'
 
 interface ProfileViewProps {
@@ -16,10 +17,10 @@ export const ProfileView = ({ currentUser, onEdit }: ProfileViewProps) => {
 				<div className='p-6 flex items-center gap-5 border-b border-border bg-muted/20'>
 					<Avatar className='w-16 h-16 border-2 border-background'>
 						<AvatarImage src={currentUser.avatarUrl} />
-						<AvatarFallback>{formatUserName(currentUser, true)}</AvatarFallback>
+						<AvatarFallback>{formatName(currentUser, true)}</AvatarFallback>
 					</Avatar>
 					<div className='flex-1'>
-						<h2 className='text-lg font-bold'>{formatUserName(currentUser)}</h2>
+						<h2 className='text-lg font-bold'>{formatName(currentUser)}</h2>
 						<p className='text-sm text-muted-foreground'>{currentUser.email}</p>
 					</div>
 					<Badge variant='secondary'>

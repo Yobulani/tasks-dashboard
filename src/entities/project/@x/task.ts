@@ -1,3 +1,3 @@
-import type { Project } from '../types'
+import type { Project } from '../model/types'
 
 export type ProjectRef = Pick<Project, 'id' | 'name'>

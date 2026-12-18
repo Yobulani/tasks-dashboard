@@ -1,4 +1,4 @@
-import { formatUserName, useGetUsersQuery } from '@/entities/user'
+import { useGetUsersQuery } from '@/entities/user'
 import { useAppDispatch } from '@/shared/lib'
 import { login } from '../model/authSlice'
 import { useNavigate } from 'react-router-dom'
@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/command'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
+import { formatName } from '@/shared/lib/formatName'
 
 export const LoginForm = () => {
 	const { data: users, isLoading } = useGetUsersQuery()
@@ -61,7 +62,7 @@ export const LoginForm = () => {
 								</Avatar>
 								<div className='flex flex-col'>
 									<span className='text-sm font-medium'>
-										{formatUserName(user)}
+										{formatName(user)}
 									</span>
 									<span className='text-xs text-muted-foreground'>
 										{user.email}

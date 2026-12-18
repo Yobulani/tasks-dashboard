@@ -7,8 +7,6 @@ export { UserRoleSelect } from './ui/UserRoleSelect'
 
 export { UserSelect } from './ui/UserSelect'
 
-export { formatUserName } from './lib/formatUserName'
-
 export {
 	useGetUsersQuery,
 	useCreateUserMutation,

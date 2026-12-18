@@ -1,8 +1,4 @@
-import {
-	formatUserName,
-	useUpdateUserMutation,
-	type User
-} from '@/entities/user'
+import { useUpdateUserMutation, type User } from '@/entities/user'
 import { useForm } from 'react-hook-form'
 import { profileSchema, type ProfileFormValues } from '../model/schema'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -15,6 +11,7 @@ import { Input } from '@/components/ui/input'
 import { toast } from 'sonner'
 import { useAppDispatch } from '@/shared/lib'
 import { updateCurrentUser } from '@/features/auth'
+import { formatName } from '@/shared/lib/formatName'
 
 const MAX_FILE_SIZE_MB = 2
 const MAX_FILE_SIZE = MAX_FILE_SIZE_MB * 1024 * 1024
@@ -101,7 +98,7 @@ export const ProfileForm = ({ onFinish, currentUser }: ProfileFormProps) => {
 					<Avatar className='w-full h-full'>
 						<AvatarImage src={preview || ''} />
 						<AvatarFallback className='text-2xl'>
-							{formatUserName(currentUser, true)}
+							{formatName(currentUser, true)}
 						</AvatarFallback>
 					</Avatar>
 					<div className='absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity'>
