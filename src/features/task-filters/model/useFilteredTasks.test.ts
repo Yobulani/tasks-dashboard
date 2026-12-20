@@ -20,7 +20,7 @@ const tasks: Task[] = [
 		assignee: {
 			firstName: 'user-1',
 			lastName: 'user-1',
-			id: '1'
+			id: 'user-1'
 		},
 		project: {
 			name: 'project-1',
@@ -37,7 +37,7 @@ const tasks: Task[] = [
 		assignee: {
 			firstName: 'user-2',
 			lastName: 'user-2',
-			id: '2'
+			id: 'user-2'
 		},
 		project: {
 			name: 'project-2',
@@ -52,9 +52,9 @@ const tasks: Task[] = [
 		status: 'done',
 		priority: 'low',
 		assignee: {
-			firstName: 'user-3',
-			lastName: 'user-3',
-			id: '3'
+			firstName: 'user-1',
+			lastName: 'user-1',
+			id: 'user-1'
 		},
 		project: {
 			name: 'project-3',

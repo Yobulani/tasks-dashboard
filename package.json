@@ -12,7 +12,7 @@
 		"lint:arch": "steiger ./src",
 		"preview": "vite preview",
 		"test": "vitest",
-		"test:run": "vitest run",
+		"test:run": "vitest run --reporter=dot",
 		"prepare": "husky || true"
 	},
 	"dependencies": {

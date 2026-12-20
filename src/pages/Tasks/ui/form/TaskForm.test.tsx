@@ -58,6 +58,15 @@ describe('TaskForm', () => {
 	})
 
 	it('Должен вызывать мутацию createTask при корректных данных', async () => {
+		const mockTask = {
+			title: 'Новая задача',
+			description: '',
+			status: 'todo',
+			priority: 'medium',
+			projectId: '1',
+			assigneeId: null
+		}
+
 		renderWithProviders(<TaskForm onSuccess={mockOnSuccess}></TaskForm>)
 
 		fireEvent.change(screen.getByPlaceholderText(/Например: написать тесты/i), {
@@ -72,17 +81,7 @@ describe('TaskForm', () => {
 
 		await waitFor(() => {
 			expect(mockCreateTask).toHaveBeenCalledOnce()
-			expect(mockCreateTask).toHaveBeenCalledWith({
-				title: 'Новая задача',
-				description: '',
-				status: 'todo',
-				priority: 'medium',
-				project: {
-					name: '1',
-					id: '1'
-				},
-				assignee: null
-			})
+			expect(mockCreateTask).toHaveBeenCalledWith(mockTask)
 			expect(mockOnSuccess).toHaveBeenCalled()
 		})
 	})
@@ -98,12 +97,23 @@ describe('TaskForm', () => {
 				name: '1',
 				id: '1'
 			},
-			assignee: null
+			assignee: null,
+			createdAt: '2026-01-01'
+		}
+
+		const mockTaskFormData = {
+			id: '123',
+			title: 'Старая задача',
+			description: 'Описание',
+			status: 'todo' as const,
+			priority: 'medium' as const,
+			projectId: '1',
+			assigneeId: null
 		}
 
 		renderWithProviders(
 			<TaskForm
-				initialValue={{ ...mockTask, createdAt: '2026-01-01' }}
+				initialValue={mockTask}
 				onSuccess={mockOnSuccess}
 			></TaskForm>
 		)
@@ -112,7 +122,7 @@ describe('TaskForm', () => {
 
 		await waitFor(() => {
 			expect(mockUpdateTask).toHaveBeenCalledOnce()
-			expect(mockUpdateTask).toHaveBeenCalledWith(mockTask)
+			expect(mockUpdateTask).toHaveBeenCalledWith(mockTaskFormData)
 			expect(mockOnSuccess).toHaveBeenCalled()
 		})
 	})

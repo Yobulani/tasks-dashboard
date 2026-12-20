@@ -75,7 +75,7 @@ export const UserForm = ({ initialValue, onSuccess }: UserFormProps) => {
 				>
 					<Input
 						{...register('firstName')}
-						placeholder='Иван Иванов'
+						placeholder='Иван'
 					/>
 				</FormField>
 
@@ -85,7 +85,7 @@ export const UserForm = ({ initialValue, onSuccess }: UserFormProps) => {
 				>
 					<Input
 						{...register('lastName')}
-						placeholder='Иван Иванов'
+						placeholder='Иванов'
 					/>
 				</FormField>
 			</div>

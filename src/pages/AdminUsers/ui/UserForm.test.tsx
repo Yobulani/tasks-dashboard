@@ -31,7 +31,8 @@ describe('UserForm', () => {
 
 		renderWithProviders(<UserForm onSuccess={mockOnSuccess}></UserForm>)
 
-		await user.type(screen.getByPlaceholderText(/иван иванов/i), 'Пётр Петров')
+		await user.type(screen.getByPlaceholderText('Иван'), 'Пётр')
+		await user.type(screen.getByPlaceholderText('Иванов'), 'Петров')
 		await user.type(
 			screen.getByPlaceholderText(/ivan@ivan\.com/i),
 			'petr@petrov.com'
@@ -42,7 +43,8 @@ describe('UserForm', () => {
 		await waitFor(() => {
 			expect(mockCreateUser).toHaveBeenCalledOnce()
 			expect(mockCreateUser).toHaveBeenCalledWith({
-				name: 'Пётр Петров',
+				firstName: 'Пётр',
+				lastName: 'Петров',
 				email: 'petr@petrov.com',
 				role: 'user'
 			})
@@ -74,7 +76,8 @@ describe('UserForm', () => {
 			expect(mockUpdateUser).toHaveBeenCalledOnce()
 			expect(mockUpdateUser).toHaveBeenCalledWith({
 				id: '123',
-				name: 'Иван Иванов',
+				firstName: 'Иван',
+				lastName: 'Иванов',
 				email: 'ivan@ivan.com',
 				role: 'user'
 			})
@@ -90,7 +93,7 @@ describe('UserForm', () => {
 		await user.click(screen.getByRole('button', { name: /создать/i }))
 
 		await waitFor(() => {
-			expect(screen.getByText('Минимум 3 символа')).toBeInTheDocument()
+			expect(screen.getAllByText('Минимум 2 символа').length).toBeGreaterThan(0)
 			expect(mockCreateUser).not.toHaveBeenCalled()
 			expect(mockOnSuccess).not.toHaveBeenCalled()
 		})

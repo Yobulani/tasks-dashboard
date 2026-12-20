@@ -3,7 +3,8 @@ import { profileSchema } from './schema'
 describe('profileSchema', () => {
 	it('Должен пропускать корректные данные', () => {
 		const validData = {
-			name: 'Иван Иванов',
+			firstName: 'Иван',
+			lastName: 'Иванов',
 			email: 'ivan@ivan.com'
 		}
 
@@ -12,22 +13,24 @@ describe('profileSchema', () => {
 		expect(result.success).toBe(true)
 	})
 
-	it('Должен выдавать ошибку, если name короче 3-х символов', () => {
+	it('Должен выдавать ошибку, если name короче 2-х символов', () => {
 		const invalidData = {
-			name: '12',
+			firstName: '1',
+			lastName: '1',
 			email: 'ivan@ivan.com'
 		}
 
 		const result = profileSchema.safeParse(invalidData)
 
 		expect(result.success).toBe(false)
-		expect(result.error?.issues[0].message).toBe('Минимум 3 символа')
+		expect(result.error?.issues[0].message).toBe('Минимум 2 символа')
 	})
 
 	it('должен выдавать ошибку при некорректном e-mail', () => {
 		const invalidData = {
-			name: 'Иван Иванов',
-			email: 'не-email'
+			firstName: 'Иван',
+			lastName: 'Иванов',
+			email: 'not email'
 		}
 
 		const result = profileSchema.safeParse(invalidData)

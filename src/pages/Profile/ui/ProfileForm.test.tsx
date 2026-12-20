@@ -41,9 +41,9 @@ describe('ProfileForm', () => {
 			/>
 		)
 
-		const nameInput = screen.getByPlaceholderText(/иван иванов/i)
+		const nameInput = screen.getByPlaceholderText('Иван')
 		await user.clear(nameInput)
-		await user.type(nameInput, 'Новое имя')
+		await user.type(nameInput, 'петр')
 
 		await user.click(screen.getByRole('button', { name: /сохранить/i }))
 
@@ -51,7 +51,8 @@ describe('ProfileForm', () => {
 			expect(mockUpdateUser).toHaveBeenCalledOnce()
 			expect(mockUpdateUser).toHaveBeenCalledWith({
 				id: '123',
-				name: 'Новое имя',
+				firstName: 'петр',
+				lastName: 'Иванов',
 				email: 'ivan@ivan.com',
 				avatarUrl: undefined
 			})
@@ -69,9 +70,9 @@ describe('ProfileForm', () => {
 			/>
 		)
 
-		const nameInput = screen.getByPlaceholderText(/иван иванов/i)
+		const nameInput = screen.getByPlaceholderText('Иван')
 		await user.clear(nameInput)
-		await user.type(nameInput, 'Другое имя')
+		await user.type(nameInput, 'петр')
 
 		await user.click(screen.getByRole('button', { name: /отмена/i }))
 
@@ -79,7 +80,7 @@ describe('ProfileForm', () => {
 		expect(mockUpdateUser).not.toHaveBeenCalled()
 	})
 
-	it('Должен показать ошибку валидации при коротком имени', async () => {
+	it('Должен показать ошибки валидации при коротком имени и фамилии', async () => {
 		const user = userEvent.setup()
 
 		renderWithProviders(
@@ -89,14 +90,18 @@ describe('ProfileForm', () => {
 			/>
 		)
 
-		const nameInput = screen.getByPlaceholderText(/иван иванов/i)
-		await user.clear(nameInput)
-		await user.type(nameInput, '12')
+		const firstNameInput = screen.getByPlaceholderText('Иван')
+		await user.clear(firstNameInput)
+		await user.type(firstNameInput, 'п')
+
+		const lastNameInput = screen.getByPlaceholderText('Иванов')
+		await user.clear(lastNameInput)
+		await user.type(lastNameInput, 'п')
 
 		await user.click(screen.getByRole('button', { name: /сохранить/i }))
 
 		await waitFor(() => {
-			expect(screen.getByText('Минимум 3 символа')).toBeInTheDocument()
+			expect(screen.getAllByText('Минимум 2 символа').length).toEqual(2)
 			expect(mockUpdateUser).not.toHaveBeenCalled()
 			expect(mockOnFinish).not.toHaveBeenCalled()
 		})
