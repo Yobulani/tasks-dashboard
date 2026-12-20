@@ -93,7 +93,7 @@ describe('UserForm', () => {
 		await user.click(screen.getByRole('button', { name: /создать/i }))
 
 		await waitFor(() => {
-			expect(screen.getAllByText('Минимум 2 символа').length).toBeGreaterThan(0)
+			expect(screen.getAllByText('Минимум 2 символа').length).toEqual(2)
 			expect(mockCreateUser).not.toHaveBeenCalled()
 			expect(mockOnSuccess).not.toHaveBeenCalled()
 		})
