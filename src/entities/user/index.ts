@@ -11,7 +11,6 @@ export {
 	useGetUsersQuery,
 	useCreateUserMutation,
 	useRemoveUserMutation,
-	useUpdateUserMutation
+	useUpdateUserMutation,
+	useGetMeQuery
 } from './api/userApi'
-
-export { selectCurrentUser, selectUserRole } from './model/selectors'

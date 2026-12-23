@@ -12,15 +12,16 @@ interface MenuItem {
 	path: string
 	label: string
 	icon: LucideIcon
+	end?: boolean
 }
 
 const Sidebar = () => {
 	const Links: MenuItem[] = useMemo(
 		() => [
-			{ path: '/', label: 'Дашборд', icon: LayoutDashboard },
-			{ path: '/projects', label: 'Проекты', icon: FolderKanban },
-			{ path: '/tasks', label: 'Задачи', icon: CheckSquare },
-			{ path: '/profile', label: 'Профиль', icon: User }
+			{ path: '', label: 'Дашборд', icon: LayoutDashboard, end: true },
+			{ path: 'projects', label: 'Проекты', icon: FolderKanban },
+			{ path: 'tasks', label: 'Задачи', icon: CheckSquare },
+			{ path: 'profile', label: 'Профиль', icon: User }
 		],
 		[]
 	)
@@ -28,8 +29,9 @@ const Sidebar = () => {
 	return (
 		<aside className='w-16 md:w-64 shrink-0 flex flex-col h-screen bg-card border-r'>
 			<nav className='flex-1 p-2 md:p-6 flex-col space-y-1'>
-				{Links.map(({ path, label, icon: Icon }) => (
+				{Links.map(({ path, label, icon: Icon, end }) => (
 					<NavLink
+						end={end}
 						viewTransition
 						className={({ isActive }) =>
 							`flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors justify-center md:justify-start ${

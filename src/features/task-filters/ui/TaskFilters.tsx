@@ -2,9 +2,8 @@ import type { TaskFiltersState } from '../model/useFilteredTasks'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
-import { useAppSelector } from '@/shared/lib'
-import { selectCurrentUser } from '@/entities/user'
 import { PrioritySelect, StatusSelect } from '@/entities/task'
+import { useGetMeQuery } from '@/entities/user'
 
 interface TaskFiltersProps {
 	filters: TaskFiltersState
@@ -20,7 +19,7 @@ export const TaskFilters = ({ filters, onChange }: TaskFiltersProps) => {
 	const resetFilters = () =>
 		onChange({ ...filters, search: '', priority: '', status: '' })
 
-	const currentUser = useAppSelector(selectCurrentUser)
+	const { data: currentUser } = useGetMeQuery()
 
 	return (
 		<div className='flex flex-wrap gap-3 items-center mb-6'>

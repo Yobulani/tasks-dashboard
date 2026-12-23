@@ -1,12 +1,11 @@
-import { selectCurrentUser } from '@/entities/user'
-import { useAppSelector } from '@/shared/lib'
 import { ProfileView } from './ProfileView'
 import { useState } from 'react'
 import { ProfileForm } from './ProfileForm'
+import { useGetMeQuery } from '@/entities/user'
 
 const Profile = () => {
 	const [isEditing, setIsEditing] = useState(false)
-	const currentUser = useAppSelector(selectCurrentUser)
+	const { data: currentUser } = useGetMeQuery()
 
 	const onEdit = () => setIsEditing(true)
 	const onFinish = () => setIsEditing(false)

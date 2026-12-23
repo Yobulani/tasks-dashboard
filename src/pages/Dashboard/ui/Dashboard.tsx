@@ -1,14 +1,12 @@
 import { useGetTasksQuery } from '@/entities/task'
-import { selectCurrentUser } from '@/entities/user'
 import { useFilteredTasks } from '@/features/task-filters'
-import { useAppSelector } from '@/shared/lib'
 import { TaskStats } from '@/widgets/TaskStats'
 import { UserStats } from './UserStats'
+import { useGetMeQuery } from '@/entities/user'
 
 const Dashboard = () => {
 	const { data: tasks, isLoading } = useGetTasksQuery()
-
-	const currentUser = useAppSelector(selectCurrentUser)
+	const { data: currentUser } = useGetMeQuery()
 
 	const myTasks = useFilteredTasks(tasks, {
 		search: '',

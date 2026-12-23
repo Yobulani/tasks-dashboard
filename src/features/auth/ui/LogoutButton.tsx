@@ -1,14 +1,14 @@
-import { useAppDispatch } from '@/shared/lib'
 import { useNavigate } from 'react-router-dom'
-import { logout } from '../model/authSlice'
 import { Button } from '@/components/ui/button'
+import { useLogoutMutation } from '../model/authApi'
 
 export const LogoutButton = () => {
-	const dispatch = useAppDispatch()
 	const navigate = useNavigate()
+	const [logout] = useLogoutMutation()
 
-	const handleLogout = () => {
-		dispatch(logout())
+	const handleLogout = async () => {
+		await logout()
+
 		navigate('/login', { replace: true })
 	}
 

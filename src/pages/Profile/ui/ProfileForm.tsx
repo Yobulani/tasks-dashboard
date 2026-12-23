@@ -9,8 +9,6 @@ import { FormField } from '@/shared/ui'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { toast } from 'sonner'
-import { useAppDispatch } from '@/shared/lib'
-import { updateCurrentUser } from '@/features/auth'
 import { formatName } from '@/shared/lib/formatName'
 
 const MAX_FILE_SIZE_MB = 2
@@ -27,7 +25,6 @@ export const ProfileForm = ({ onFinish, currentUser }: ProfileFormProps) => {
 		currentUser.avatarUrl ?? null
 	)
 	const fileInputRef = useRef<HTMLInputElement>(null)
-	const dispatch = useAppDispatch()
 
 	const {
 		register,
@@ -50,8 +47,6 @@ export const ProfileForm = ({ onFinish, currentUser }: ProfileFormProps) => {
 				id: currentUser.id,
 				...data
 			}).unwrap()
-
-			dispatch(updateCurrentUser(data))
 
 			onFinish()
 

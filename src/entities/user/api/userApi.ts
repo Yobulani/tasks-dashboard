@@ -7,6 +7,10 @@ import {
 
 export const userApi = baseApi.injectEndpoints({
 	endpoints: build => ({
+		getMe: build.query<User, void>({
+			query: () => '/users/me',
+			providesTags: ['User']
+		}),
 		getUsers: build.query<User[], void>({
 			query: () => '/users',
 			providesTags: ['User']
@@ -38,6 +42,7 @@ export const userApi = baseApi.injectEndpoints({
 })
 
 export const {
+	useGetMeQuery,
 	useGetUsersQuery,
 	useCreateUserMutation,
 	useRemoveUserMutation,

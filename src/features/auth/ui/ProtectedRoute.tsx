@@ -1,18 +1,19 @@
-import { useAppSelector } from '@/shared/lib'
-import { selectAuthenticated } from '../model/authSlice'
 import { Navigate, useOutlet } from 'react-router-dom'
-import { selectUserRole, type UserRole } from '@/entities/user'
+import { useGetMeQuery, type UserRole } from '@/entities/user'
 
 interface ProtectedRouteProps {
-	requiredRole?: UserRole
+	requiredRole: UserRole
 }
 
 export const ProtectedRoute = ({ requiredRole }: ProtectedRouteProps) => {
-	const isAuthenticated = useAppSelector(selectAuthenticated)
-	const userRole = useAppSelector(selectUserRole)
 	const outlet = useOutlet()
+	const { data, isError, isLoading } = useGetMeQuery()
 
-	if (!isAuthenticated) {
+	if (isLoading) {
+		return <p>Загрузка</p>
+	}
+
+	if (isError) {
 		return (
 			<Navigate
 				to='/login'
@@ -21,7 +22,7 @@ export const ProtectedRoute = ({ requiredRole }: ProtectedRouteProps) => {
 		)
 	}
 
-	if (requiredRole && userRole !== requiredRole) {
+	if (data?.role !== requiredRole) {
 		return (
 			<Navigate
 				to='/403'
