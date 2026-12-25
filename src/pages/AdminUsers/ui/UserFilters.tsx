@@ -1,29 +1,25 @@
 import { Input } from '@/components/ui/input'
-import { UserRoleSelect, type UserRole } from '@/entities/user'
+import { UserRoleSelect } from '@/entities/user'
+import type { GetUsersParams } from '@/entities/user/model/GetUsersParams'
+import type { Dispatch } from 'react'
+import type { Action } from '../model/FiltersReducer'
 
 interface UserFiltersProps {
-	search: string
-	role: UserRole | null
-	onRoleChange: (role: UserRole | null) => void
-	onSearchChange: (search: string) => void
+	filters: GetUsersParams
+	dispatch: Dispatch<Action>
 }
 
-export const UserFilters = ({
-	search,
-	role,
-	onRoleChange,
-	onSearchChange
-}: UserFiltersProps) => {
+export const UserFilters = ({ filters, dispatch }: UserFiltersProps) => {
 	return (
 		<div className='grid grid-cols-2 gap-4'>
 			<Input
 				placeholder='Имя или e-mail'
-				value={search}
-				onChange={e => onSearchChange(e.target.value)}
+				value={filters.search}
+				onChange={e => dispatch({ type: 'setSearch', value: e.target.value })}
 			/>
 			<UserRoleSelect
-				value={role}
-				onChange={onRoleChange}
+				value={filters.role ?? null}
+				onChange={value => dispatch({ type: 'setRole', value })}
 				allowAll
 			></UserRoleSelect>
 		</div>

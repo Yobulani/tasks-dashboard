@@ -7,15 +7,20 @@ import {
 	TableCell,
 	Table
 } from '@/components/ui/table'
-import { type User } from '@/entities/user'
-import { useSortableData } from '@/shared/lib'
+import { useGetUsersQuery } from '@/entities/user'
 import { ArrowDown, ArrowUp, LucideSquarePen, LucideTrash } from 'lucide-react'
 import { DeleteUserButton } from './DeleteUserButton'
 import { UserFormDialog } from './UserFormDialog'
 import { formatName } from '@/shared/lib/formatName'
+import type { GetUsersParams } from '@/entities/user/model/GetUsersParams'
+import type { Dispatch } from 'react'
+import type { Action } from '../model/FiltersReducer'
+import { useDebounce } from '../lib/debounce'
+import { PageLoader } from '@/shared/ui'
 
 interface UserTableProps {
-	users: User[] | undefined
+	filters: GetUsersParams
+	dispatch: Dispatch<Action>
 }
 
 const columns = [
@@ -24,13 +29,27 @@ const columns = [
 	{ key: 'role', label: 'Роль' }
 ] as const
 
-export const UserTable = ({ users }: UserTableProps) => {
-	const { sortKey, direction, toggleSort, sortedItems } = useSortableData(
-		users,
-		null
-	)
+export const UserTable = ({ filters, dispatch }: UserTableProps) => {
+	const debouncedSearch = useDebounce(filters.search, 300)
 
-	if (!users || users.length === 0) {
+	const {
+		isLoading,
+		isError,
+		data: users
+	} = useGetUsersQuery({
+		...filters,
+		search: debouncedSearch
+	})
+
+	if (isLoading) {
+		return <PageLoader></PageLoader>
+	}
+
+	if (isError) {
+		return <p className='text-red-500'>Oops..</p>
+	}
+
+	if (!users?.data || !users.data.length) {
 		return <p className='text-foreground-muted'>Пользователей нет</p>
 	}
 
@@ -42,12 +61,12 @@ export const UserTable = ({ users }: UserTableProps) => {
 						<TableHead
 							className='cursor-pointer'
 							key={column.key}
-							onClick={() => toggleSort(column.key)}
+							onClick={() => dispatch({ type: 'setSort', value: column.key })}
 						>
 							<div className='flex items-center gap-1'>
 								{column.label}
-								{sortKey === column.key &&
-									(direction === 'asc' ? (
+								{filters.sortBy === column.key &&
+									(filters.order === 'asc' ? (
 										<ArrowUp className='w-4 h-4' />
 									) : (
 										<ArrowDown className='w-4 h-4' />
@@ -59,7 +78,7 @@ export const UserTable = ({ users }: UserTableProps) => {
 				</TableRow>
 			</TableHeader>
 			<TableBody>
-				{sortedItems.map(user => (
+				{users.data.map(user => (
 					<TableRow key={user.id}>
 						<TableCell>{formatName(user)}</TableCell>
 						<TableCell>{user.email}</TableCell>

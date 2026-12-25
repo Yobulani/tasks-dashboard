@@ -4,6 +4,8 @@ import {
 	type UpdateUserDto,
 	type User
 } from '../model/types'
+import type { PaginatedResponse } from '@/shared/model/PaginatedResponse'
+import type { GetUsersParams } from '../model/GetUsersParams'
 
 export const userApi = baseApi.injectEndpoints({
 	endpoints: build => ({
@@ -11,8 +13,8 @@ export const userApi = baseApi.injectEndpoints({
 			query: () => '/users/me',
 			providesTags: ['User']
 		}),
-		getUsers: build.query<User[], void>({
-			query: () => '/users',
+		getUsers: build.query<PaginatedResponse<User>, GetUsersParams>({
+			query: params => ({ url: '/users', params }),
 			providesTags: ['User']
 		}),
 		createUser: build.mutation<User, CreateUserDto>({

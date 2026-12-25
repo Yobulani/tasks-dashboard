@@ -1,3 +1,4 @@
+import { formatName } from '@/shared/lib/formatName'
 import type { Project } from '../model/types'
 import { ArrowRight, FolderKanban, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -7,14 +8,12 @@ interface ProjectCardProps {
 	totalTasks: number
 	doneTasks: number
 	progress: number
-	ownerName?: string
 }
 export const ProjectCard = ({
 	progress,
 	project,
 	totalTasks,
-	doneTasks,
-	ownerName
+	doneTasks
 }: ProjectCardProps) => {
 	return (
 		<div className='bg-card text-card-foreground border border-border rounded-xl p-6 flex flex-col shadow-sm hover:shadow-md transition-shadow'>
@@ -51,7 +50,9 @@ export const ProjectCard = ({
 			<div className='pt-4 border-t border-border flex justify-between items-center'>
 				<span className='text-xs text-muted-foreground flex items-center gap-1'>
 					<Users className='w-3 h-3' />{' '}
-					{ownerName ? `Владелец: ${ownerName}` : 'Владелец не назначен'}
+					{project.owner
+						? `Владелец: ${formatName(project.owner)}`
+						: 'Владелец не назначен'}
 				</span>
 				<Link
 					to={`/tasks?projectId=${project.id}`}

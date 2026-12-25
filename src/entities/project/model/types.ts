@@ -1,8 +1,10 @@
+import type { UserRef } from '@/entities/user/@x/task'
+
 export interface Project {
 	id: string
 	name: string
 	description: string
-	ownerId: string
+	owner: UserRef
 	taskCount: number
 }
 

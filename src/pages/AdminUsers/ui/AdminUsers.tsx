@@ -1,30 +1,12 @@
 import { Button } from '@/components/ui/button'
-import { useGetUsersQuery, type UserRole } from '@/entities/user'
 import { UserTable } from './UserTable'
 import { UserFormDialog } from './UserFormDialog'
-import { useDeferredValue, useState } from 'react'
-import { useFilteredUsers } from '../model/useFilteredUsers'
+import { useReducer } from 'react'
 import { UserFilters } from './UserFilters'
+import { filtersReducer, reducerInitialState } from '../model/FiltersReducer'
 
 const AdminUsers = () => {
-	const { isLoading, isError, data: users } = useGetUsersQuery()
-	const [search, setSearch] = useState('')
-	const [role, setRole] = useState<UserRole | null>(null)
-
-	const deferredSearch = useDeferredValue(search)
-
-	const filteredUsers = useFilteredUsers(users, {
-		search: deferredSearch,
-		role
-	})
-
-	if (isLoading) {
-		return <div className='p-8'>Loading...</div>
-	}
-
-	if (isError) {
-		return <div className='p-8 text-red-500'>Oops...</div>
-	}
+	const [filters, dispatch] = useReducer(filtersReducer, reducerInitialState)
 
 	return (
 		<div className='p-8'>
@@ -41,14 +23,15 @@ const AdminUsers = () => {
 				></UserFormDialog>
 
 				<UserFilters
-					search={search}
-					role={role}
-					onRoleChange={role => setRole(role)}
-					onSearchChange={search => setSearch(search)}
+					filters={filters}
+					dispatch={dispatch}
 				></UserFilters>
 			</div>
 
-			<UserTable users={filteredUsers}></UserTable>
+			<UserTable
+				filters={filters}
+				dispatch={dispatch}
+			></UserTable>
 		</div>
 	)
 }
