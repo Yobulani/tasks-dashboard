@@ -38,7 +38,7 @@ export const ProjectForm = ({ initialValue, onSuccess }: ProjectFormProps) => {
 			? {
 					name: initialValue.name,
 					description: initialValue.description,
-					ownerId: initialValue.ownerId
+					ownerId: initialValue.owner.id
 				}
 			: {
 					name: '',

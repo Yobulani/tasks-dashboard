@@ -13,8 +13,8 @@ export const userApi = baseApi.injectEndpoints({
 			query: () => '/users/me',
 			providesTags: ['User']
 		}),
-		getUsers: build.query<PaginatedResponse<User>, GetUsersParams>({
-			query: params => ({ url: '/users', params }),
+		getUsers: build.query<PaginatedResponse<User>, GetUsersParams | void>({
+			query: params => ({ url: '/users', params: params ?? undefined }),
 			providesTags: ['User']
 		}),
 		createUser: build.mutation<User, CreateUserDto>({

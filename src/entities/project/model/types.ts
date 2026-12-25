@@ -8,6 +8,12 @@ export interface Project {
 	taskCount: number
 }
 
-export type CreateProjectDto = Omit<Project, 'id' | 'taskCount'>
+export type UpdateProjectDto = Partial<
+	Omit<Project, 'id | owner | taskCount'>
+> & {
+	ownerId: string
+}
 
-export type UpdateProjectDto = { id: string } & Partial<CreateProjectDto>
+export type CreateProjectDto = Omit<Project, 'id' | 'owner' | 'taskCount'> & {
+	ownerId: string
+}

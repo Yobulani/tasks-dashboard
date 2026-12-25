@@ -8,8 +8,6 @@ import {
 	TableRow
 } from '@/components/ui/table'
 import { useGetProjectsQuery } from '@/entities/project'
-import { useGetUsersQuery } from '@/entities/user'
-import { getById, useMap } from '@/shared/lib'
 import { LucideSquarePen, LucideTrash } from 'lucide-react'
 import { DeleteProjectButton } from './DeleteProjectButton'
 import { ProjectFormDialog } from './ProjectFormDialog'
@@ -17,9 +15,6 @@ import { formatName } from '@/shared/lib/formatName'
 
 const AdminProjects = () => {
 	const { isLoading, data: projects } = useGetProjectsQuery()
-	const { data: users } = useGetUsersQuery()
-
-	const usersMap = useMap(users, 'id')
 
 	if (isLoading) {
 		return <p>Загрузка...</p>
@@ -60,9 +55,7 @@ const AdminProjects = () => {
 								<TableCell className='whitespace-normal'>
 									{project.description}
 								</TableCell>
-								<TableCell>
-									{formatName(getById(usersMap, project.ownerId))}
-								</TableCell>
+								<TableCell>{formatName(project.owner)}</TableCell>
 								<TableCell>{project.taskCount}</TableCell>
 								<TableCell>
 									<ProjectFormDialog

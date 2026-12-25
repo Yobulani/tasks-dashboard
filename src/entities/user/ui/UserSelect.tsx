@@ -21,7 +21,7 @@ export const UserSelect = ({ value, onChange }: UserSelectProps) => {
 	const items = useMemo(
 		() => [
 			{ label: 'Исполнитель не назначен', value: '' },
-			...(users?.map(user => ({
+			...(users?.data.map(user => ({
 				label: `${formatName(user)}`,
 				value: user.id
 			})) ?? [])

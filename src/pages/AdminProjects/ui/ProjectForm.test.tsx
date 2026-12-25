@@ -45,8 +45,12 @@ describe('ProjectForm', () => {
 	beforeEach(() => {
 		vi.clearAllMocks()
 
-		mockCreateProject.mockReturnValue({ unwrap: () => Promise.resolve({ id: 1 }) })
-		mockUpdateProject.mockReturnValue({ unwrap: () => Promise.resolve({ id: 1 }) })
+		mockCreateProject.mockReturnValue({
+			unwrap: () => Promise.resolve({ id: 1 })
+		})
+		mockUpdateProject.mockReturnValue({
+			unwrap: () => Promise.resolve({ id: 1 })
+		})
 	})
 
 	it('Должен вызывать мутацию createProject при корректных данных', async () => {
@@ -84,7 +88,11 @@ describe('ProjectForm', () => {
 			id: '123',
 			name: 'Старый проект',
 			description: 'Описание',
-			ownerId: '1',
+			owner: {
+				firstName: '1',
+				lastName: '1',
+				id: '1'
+			},
 			taskCount: 3
 		}
 

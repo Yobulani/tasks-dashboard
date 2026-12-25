@@ -16,7 +16,7 @@ export const AdminStats = () => {
 			></StatCard>
 			<StatCard
 				label='Пользователи'
-				value={users?.length ?? 0}
+				value={users?.data.length ?? 0}
 			></StatCard>
 			<StatCard
 				label='Задачи'

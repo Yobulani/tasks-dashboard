@@ -19,7 +19,11 @@ const mockProject = {
 	id: '123',
 	name: 'Старый проект',
 	description: 'Описание',
-	ownerId: '1',
+	owner: {
+		firstName: '1',
+		lastName: '1',
+		id: '1'
+	},
 	taskCount: 3
 }
 
@@ -27,7 +31,9 @@ describe('DeleteProjectButton', () => {
 	beforeEach(() => {
 		vi.clearAllMocks()
 
-		mockRemoveProject.mockReturnValue({ unwrap: () => Promise.resolve({ id: 1 }) })
+		mockRemoveProject.mockReturnValue({
+			unwrap: () => Promise.resolve({ id: 1 })
+		})
 	})
 
 	it('Должен открыть алерт удаления при клике на триггер, отправлять мутацию removeProject при подтверждении и закрывать алерт при успехе', async () => {
