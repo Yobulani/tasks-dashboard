@@ -1,4 +1,4 @@
-import type { UserRef } from '@/entities/user/@x/task'
+import type { UserRef } from '@/entities/user/@x/project'
 
 export interface Project {
 	id: string

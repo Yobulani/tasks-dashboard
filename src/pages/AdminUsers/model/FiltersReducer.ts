@@ -1,5 +1,4 @@
-import type { UserRole } from '@/entities/user'
-import type { GetUsersParams } from '@/entities/user/model/GetUsersParams'
+import type { GetUsersParams, UserRole } from '@/entities/user'
 
 export const reducerInitialState: GetUsersParams = {
 	search: '',

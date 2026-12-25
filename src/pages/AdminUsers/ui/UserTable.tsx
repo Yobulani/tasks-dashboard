@@ -7,12 +7,11 @@ import {
 	TableCell,
 	Table
 } from '@/components/ui/table'
-import { useGetUsersQuery } from '@/entities/user'
+import { useGetUsersQuery, type GetUsersParams } from '@/entities/user'
 import { ArrowDown, ArrowUp, LucideSquarePen, LucideTrash } from 'lucide-react'
 import { DeleteUserButton } from './DeleteUserButton'
 import { UserFormDialog } from './UserFormDialog'
 import { formatName } from '@/shared/lib/formatName'
-import type { GetUsersParams } from '@/entities/user/model/GetUsersParams'
 import type { Dispatch } from 'react'
 import type { Action } from '../model/FiltersReducer'
 import { useDebounce } from '../lib/debounce'

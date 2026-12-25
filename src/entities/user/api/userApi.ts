@@ -4,8 +4,8 @@ import {
 	type UpdateUserDto,
 	type User
 } from '../model/types'
-import type { PaginatedResponse } from '@/shared/model/PaginatedResponse'
 import type { GetUsersParams } from '../model/GetUsersParams'
+import type { PaginatedResponse } from '@/shared/model'
 
 export const userApi = baseApi.injectEndpoints({
 	endpoints: build => ({

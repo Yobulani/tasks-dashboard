@@ -1,6 +1,5 @@
 import { Input } from '@/components/ui/input'
-import { UserRoleSelect } from '@/entities/user'
-import type { GetUsersParams } from '@/entities/user/model/GetUsersParams'
+import { UserRoleSelect, type GetUsersParams } from '@/entities/user'
 import type { Dispatch } from 'react'
 import type { Action } from '../model/FiltersReducer'
 
